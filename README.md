@@ -44,6 +44,10 @@ Frontend de la plataforma turística **ViajesAR**. Permite explorar paquetes, co
 ### 👤 Cliente
 
 - Registro e inicio de sesión.
+- Visualización y edición del perfil de usuario.
+- Actualización de nombre y email con validación mediante Zod.
+- Cambio opcional de contraseña, dejando el campo vacío para conservarla.
+- Reutilización de los estilos, componentes de formulario y flujo de react-hook-form utilizados en el resto de la aplicación.
 - Catálogo público con búsqueda y paginación.
 - Página de detalle de cada paquete.
 - Consulta del clima del destino.
@@ -80,33 +84,64 @@ nodo-viajes-frontend/
 │   │   ├── favoriteApi.js
 │   │   ├── orderApi.js
 │   │   └── packageApi.js
+│   ├── assets/
 │   ├── components/
 │   │   ├── layout/
+│   │   │   ├── Footer.jsx
+│   │   │   ├── MainLayout.jsx
+│   │   │   └── Navbar.jsx
 │   │   ├── packages/
+│   │   │   └── PackageCard.jsx
 │   │   └── ui/
+│   │       ├── Cargando.jsx
+│   │       ├── ConfirmationModal.jsx
+│   │       ├── EmptyState.jsx
+│   │       ├── ExportButton.jsx
+│   │       ├── MensajeError.jsx
+│   │       ├── Modal.jsx
+│   │       ├── NoEncontrado.jsx
+│   │       ├── Pagination.jsx
+│   │       ├── SafeImage.jsx
+│   │       └── SearchBar.jsx
 │   ├── constants/
+│   │   └── destinos.js
 │   ├── context/
 │   │   ├── AuthContext.jsx
 │   │   ├── CartContext.jsx
 │   │   ├── FavoritesContext.jsx
 │   │   └── ThemeContext.jsx
 │   ├── hooks/
+│   │   ├── useDebounce.js
+│   │   └── useLocalStorage.js
 │   ├── pages/
 │   │   ├── admin/
-│   │   └── páginas públicas y de usuario
+│   │   │   ├── AdminOrdersPage.jsx
+│   │   │   ├── AdminPackageFormPage.jsx
+│   │   │   ├── AdminPackagesPage.jsx
+│   │   │   ├── AdminUserFormPage.jsx
+│   │   │   └── AdminUsersPage.jsx
+│   │   ├── CartPage.jsx
+│   │   ├── CatalogPage.jsx
+│   │   ├── FavoritesPage.jsx
+│   │   ├── LoginPage.jsx
+│   │   ├── MyOrdersPage.jsx
+│   │   ├── PackageDetailPage.jsx
+│   │   ├── PaymentResultPage.jsx
+│   │   ├── ProfileEditPage.jsx
+│   │   ├── ProfilePage.jsx
+│   │   └── RegisterPage.jsx
 │   ├── routes/
 │   │   ├── AppRoutes.jsx
 │   │   └── ProtectedRoute.jsx
 │   ├── schemas/
+│   │   ├── authSchema.js
+│   │   └── packageSchema.js
 │   ├── utils/
+│   │   └── formato.js
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
-├── .env.example
-├── eslint.config.js
-├── index.html
-├── package.json
-└── vite.config.js
+└── README.md
 ```
 
 ## 🔐 Variables de entorno
@@ -229,6 +264,7 @@ Configuración sugerida para Netlify:
 | `/favoritos` | Usuario | Paquetes favoritos |
 | `/cart` | Usuario | Carrito y checkout |
 | `/perfil` | Usuario | Perfil |
+| `/perfil/editar` | Usuario | Edición de nombre, email y contraseña |
 | `/mis-compras` | Usuario | Historial de órdenes |
 
 ### 🛡️ Administrador
@@ -258,7 +294,7 @@ Principales llamadas implementadas:
 
 | Recurso | Métodos consumidos |
 |---|---|
-| Auth | `POST /auth/register`, `POST /auth/login`, `GET /auth/me` |
+| Auth | `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `PUT /auth/profile` |
 | Packages | `GET /packages`, `GET /packages/:id`, `GET /packages/:id/weather`, `POST /packages`, `PUT /packages/:id`, `DELETE /packages/:id`, `POST /packages/import` |
 | Favorites | `GET /favorites`, `POST /favorites/:packageId`, `DELETE /favorites/:packageId` |
 | Orders | `POST /orders`, `GET /orders/:id/verify`, `GET /orders/mis-ordenes`, `POST /orders/:id/cancel`, `GET /orders` |
