@@ -129,21 +129,20 @@ export const ProfileEditPage = () => {
               </span>
             )}
           </div>
-
-          <div className="pt-6 flex justify-end gap-3 border-t border-surface-200 dark:border-surface-700 mt-6">
+          <div className="pt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-3 border-t border-surface-200 dark:border-surface-700 mt-6">
             <Link
               to="/perfil"
-              className="px-6 py-2.5 bg-surface-100 hover:bg-surface-200 dark:bg-surface-700 dark:hover:bg-surface-600 text-text-main dark:text-white font-medium rounded-lg transition-colors"
+              className="w-full sm:w-auto px-6 py-2.5 bg-surface-100 hover:bg-surface-200 dark:bg-surface-700 dark:hover:bg-surface-600 text-text-main dark:text-white font-medium rounded-lg transition-colors text-center"
             >
               Cancelar
             </Link>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer whitespace-nowrap"
             >
-              <Save className="w-4 h-4" />{' '}
-              {isSubmitting ? 'Guardando...' : 'Guardar Cambios'}
+              <Save className="w-4 h-4 shrink-0" />
+              <span>{isSubmitting ? 'Guardando...' : 'Guardar Cambios'}</span>
             </button>
           </div>
         </form>
