@@ -13,4 +13,8 @@ export const authApi = {
     const { data } = await api.get('/auth/me');
     return data.user;
   },
+  updateProfile: async (userData) => {
+  const { data } = await api.put('/auth/profile', userData);
+  return data; // Devuelve { user }
+},
 };

@@ -7,6 +7,7 @@ import { FavoritesPage } from '../pages/FavoritesPage';
 import { CartPage } from '../pages/CartPage';
 import { PaymentResultPage } from '../pages/PaymentResultPage';
 import { ProfilePage } from '../pages/ProfilePage';
+import { ProfileEditPage } from '../pages/ProfileEditPage';
 import { MyOrdersPage } from '../pages/MyOrdersPage';
 import { AdminPackagesPage } from '../pages/admin/AdminPackagesPage';
 import { AdminPackageFormPage } from '../pages/admin/AdminPackageFormPage';
@@ -34,6 +35,7 @@ export const AppRoutes = () => {
           <Route path="/favoritos" element={<FavoritesPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/perfil" element={<ProfilePage />} />
+          <Route path="/perfil/editar" element={<ProfileEditPage />} /> 
           <Route path="/mis-compras" element={<MyOrdersPage />} />
         </Route>
 

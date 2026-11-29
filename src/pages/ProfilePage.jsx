@@ -1,5 +1,5 @@
 import { useAuth } from '../context/AuthContext';
-import { User, Mail, Shield, Heart, ShoppingBag } from 'lucide-react';
+import { User, Mail, Shield, Heart, ShoppingBag, Edit } from 'lucide-react';
 import { Link } from 'react-router';
 
 export const ProfilePage = () => {
@@ -28,6 +28,16 @@ export const ProfilePage = () => {
           <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400">
             <Shield className="w-3 h-3" /> Rol: {user.rol.toUpperCase()}
           </span>
+
+          {/* Botón para editar perfil */}
+          <div className="pt-3">
+            <Link
+              to="/perfil/editar"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-primary-600 text-white text-sm font-medium rounded-lg hover:bg-primary-700 transition-colors"
+            >
+              <Edit className="w-4 h-4" /> Editar Perfil
+            </Link>
+          </div>
         </div>
       </div>
 
