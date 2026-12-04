@@ -7,8 +7,8 @@ import { useFavorites } from '../context/FavoritesContext';
 import { useCart } from '../context/CartContext';
 import { formatearPrecio } from '../utils/formato';
 import { SafeImage } from '../components/ui/SafeImage';
-import { Cargando } from '../components/ui/Cargando'; // 
-import { NoEncontrado } from '../components/ui/NoEncontrado'; 
+import { Cargando } from '../components/ui/Cargando'; //
+import { NoEncontrado } from '../components/ui/NoEncontrado';
 import {
   MapPin,
   Star,
@@ -101,13 +101,16 @@ export const PackageDetailPage = () => {
   }
 
   // Detecta si el usuario viene del panel de admin o del catálogo público
-  const isFromAdmin = location.state?.fromAdmin || location.pathname.includes('admin');
+  const isFromAdmin =
+    location.state?.fromAdmin || location.pathname.includes('admin');
   const backLink = isFromAdmin ? '/admin/packages' : '/';
-  const backText = isFromAdmin ? 'Volver a administración' : 'Volver al catálogo';
+  const backText = isFromAdmin
+    ? 'Volver a administración'
+    : 'Volver al catálogo';
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Botón Volver */}
-            <Link
+      <Link
         to={backLink}
         className="inline-flex items-center gap-2 text-text-muted hover:text-primary-600 transition-colors"
       >
