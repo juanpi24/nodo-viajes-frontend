@@ -1,5 +1,5 @@
 ﻿import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router';
+import { useParams, useNavigate, Link, useLocation } from 'react-router';
 import { packageApi } from '../api/packageApi';
 import { toast } from 'react-toastify';
 import { useAuth } from '../context/AuthContext';
@@ -24,6 +24,7 @@ import {
 
 export const PackageDetailPage = () => {
   const { id } = useParams();
+  const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { isFavorite, toggleFavorite } = useFavorites();
@@ -99,14 +100,18 @@ export const PackageDetailPage = () => {
     );
   }
 
+  // Detecta si el usuario viene del panel de admin o del catálogo público
+  const isFromAdmin = location.state?.fromAdmin || location.pathname.includes('admin');
+  const backLink = isFromAdmin ? '/admin/packages' : '/';
+  const backText = isFromAdmin ? 'Volver a administración' : 'Volver al catálogo';
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Botón Volver */}
-      <Link
-        to="/"
+            <Link
+        to={backLink}
         className="inline-flex items-center gap-2 text-text-muted hover:text-primary-600 transition-colors"
       >
-        <ArrowLeft className="w-5 h-5" /> Volver al catálogo
+        <ArrowLeft className="w-5 h-5" /> {backText}
       </Link>
 
       <div className="bg-white dark:bg-surface-800 rounded-2xl shadow-xl overflow-hidden border border-surface-100 dark:border-surface-700 flex flex-col md:flex-row">

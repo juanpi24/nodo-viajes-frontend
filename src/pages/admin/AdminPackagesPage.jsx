@@ -10,6 +10,7 @@ import {
   CloudDownload,
   Loader2,
   PackageOpen,
+  Eye
 } from 'lucide-react';
 import { SafeImage } from '../../components/ui/SafeImage';
 import { ConfirmationModal } from '../../components/ui/ConfirmationModal';
@@ -251,6 +252,14 @@ export const AdminPackagesPage = () => {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex justify-end items-center gap-2">
+                      <Link
+    to={`/packages/${pkg._id}`}
+     state={{ fromAdmin: true }}
+    className="p-2 text-purple-500 hover:bg-purple-50 dark:hover:bg-purple-900/20 rounded-lg transition-colors cursor-pointer"
+    title="Ver detalle"
+  >
+    <Eye className="w-4 h-4" />
+  </Link>
                         <Link
                           to={`/admin/packages/${pkg._id}/edit`}
                           className="p-2 text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-lg transition-colors cursor-pointer"
