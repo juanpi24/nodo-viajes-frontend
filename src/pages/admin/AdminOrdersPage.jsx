@@ -6,6 +6,8 @@ import { EmptyState } from '../../components/ui/EmptyState';
 import { ExportButton } from '../../components/ui/ExportButton';
 import { Pagination } from '../../components/ui/Pagination';
 
+const PAGE_SIZE = 10; // Número de órdenes por página
+
 export const AdminOrdersPage = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -20,7 +22,7 @@ export const AdminOrdersPage = () => {
     // Función para cargar datos de órdenes
     const loadData = async () => {
       try {
-        const { data } = await api.get(`/orders?page=${page}&limit=10`);
+        const { data } = await api.get(`/orders?page=${page}&limit=${PAGE_SIZE}`);
         if (isMounted) {
           setOrders(data.data);
           setTotalPages(data.meta.totalPages);
